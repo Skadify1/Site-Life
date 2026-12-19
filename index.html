@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Project | Правила та Документація SCP:SL</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23120608' stroke='%23881111' stroke-width='6'/%3E%3Cg fill='none' stroke='%23b91c1c' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 74 H84'/%3E%3Cpath d='M46 74 Q47 58 46 44 M54 74 Q53 58 54 44'/%3E%3Cpath d='M46 72 Q35 72 28 74 M54 72 Q65 72 72 74 M42 74 Q37 77 33 81 M58 74 Q63 77 67 81 M50 74 V83'/%3E%3Cpath d='M46 58 Q30 60 15 54 M54 58 Q70 60 85 54'/%3E%3Cpath d='M46 51 Q28 48 16 39 M54 51 Q72 48 84 39'/%3E%3Cpath d='M46 45 Q30 37 22 25 M54 45 Q70 37 78 25'/%3E%3Cpath d='M47 41 Q38 28 33 17 M53 41 Q62 28 67 17'/%3E%3Cpath d='M48 37 Q46 25 43 15 M52 37 Q54 25 57 15'/%3E%3Cpath d='M32 56 Q27 48 21 46 M68 56 Q73 48 79 46'/%3E%3Cpath d='M34 45 Q32 36 27 32 M66 45 Q68 36 73 32'/%3E%3Cpath d='M40 34 Q42 25 38 19 M60 34 Q58 25 62 19'/%3E%3C/g%3E%3C/svg%3E" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            scp: {
+              dark: '#090b10',
+              surface: '#0f131a',
+              card: '#141923',
+              border: '#1e2636',
+              accent: '#881111',
+              accentHover: '#6b0505',
+              crimson: '#7f0909',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar for Docs feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    mark.search-highlight {
+      background-color: rgba(136, 17, 17, 0.24);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+      border-bottom: 1.5px solid #991b1b;
+    }
+
+    .dark mark.search-highlight {
+      background-color: rgba(153, 27, 27, 0.45);
+      color: #fecaca;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-scp-dark dark:text-slate-200 font-sans antialiased transition-colors duration-200 selection:bg-red-900/35 selection:text-red-500">
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-scp-dark/85 border-b border-slate-200 dark:border-scp-border">
+    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Left: Mobile Menu Button + Brand Logo -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <a href="#overview" onclick="switchTab('general')" class="flex items-center gap-3 group">
+          <!-- Custom Life Project Burgundy Circular Tree of Life SVG Emblem -->
+          <div class="w-10 h-10 rounded-full bg-white dark:bg-[#130709] border border-[#7f0909]/30 dark:border-[#991b1b]/50 flex items-center justify-center shadow-md shadow-[#6b0505]/25 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+            <svg class="w-9 h-9 text-[#6b0505] dark:text-[#b91c1c]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Circle Ring -->
+              <circle cx="50" cy="50" r="44.5" stroke="currentColor" stroke-width="5.5" />
+              <!-- Ground Line -->
+              <path d="M13 73.5 H87" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+              <!-- Roots -->
+              <g stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+                <path d="M44 73.5 C36 74 28 77 23 81.5" />
+                <path d="M47 73.5 C42 78 38 82.5 35 87.5" />
+                <path d="M50 73.5 V89.5" />
+                <path d="M53 73.5 C58 78 62 82.5 65 87.5" />
+                <path d="M56 73.5 C64 74 72 77 77 81.5" />
+              </g>
+              <!-- Trunk -->
+              <path d="M44.5 73.5 C46.5 60 46.5 48 45 38 L55 38 C53.5 48 53.5 60 55.5 73.5 Z" fill="currentColor" />
+              <!-- Intertwined Tree of Life Branches -->
+              <g stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Left Lower & Mid Branches -->
+                <path d="M46 60 C32 61 20 58 11 51" />
+                <path d="M31 59 C26 52 19 48 12 45" />
+                <path d="M46 52 C30 50 18 44 12 34" />
+                <path d="M32 48 C29 40 23 34 17 29" />
+                <!-- Left Upper Branches -->
+                <path d="M46.5 45 C33 39 24 30 21 20" />
+                <path d="M36 37 C36 28 32 21 28 15" />
+                <path d="M48 40 C41 30 39 21 36 12" />
+                <path d="M49.5 37 C49 27 46 19 44 10" />
+                <!-- Central Crown Interlace -->
+                <path d="M47 36 C51 28 53 20 50 10" />
+                <path d="M53 36 C49 28 47 20 50 10" />
+                <!-- Right Upper Branches -->
+                <path d="M50.5 37 C51 27 54 19 56 10" />
+                <path d="M52 40 C59 30 61 21 64 12" />
+                <path d="M64 37 C64 28 68 21 72 15" />
+                <path d="M53.5 45 C67 39 76 30 79 20" />
+                <!-- Right Mid & Lower Branches -->
+                <path d="M68 48 C71 40 77 34 83 29" />
+                <path d="M54 52 C70 50 82 44 88 34" />
+                <path d="M69 59 C74 52 81 48 88 45" />
+                <path d="M54 60 C68 61 80 58 89 51" />
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-slate-900 dark:text-white text-base sm:text-lg leading-none">Life Project</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#7f0909]/15 text-[#7f0909] dark:text-red-300 border border-[#7f0909]/30">
+                Docs / Правила
+              </span>
+            </div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">SCP: Secret Laboratory</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Instant Search Input -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative group">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 group-focus-within:text-[#991b1b] dark:group-focus-within:text-red-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors"></i>
+          <input 
+            id="search-input" 
+            type="text" 
+            placeholder="Пошук правил (напр. 2.1, чити, Z, мут)..." 
+            autocomplete="off"
+            class="w-full pl-10 pr-16 py-2 text-sm rounded-xl bg-slate-100/90 dark:bg-scp-surface border border-slate-200/80 dark:border-scp-border text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#881111]/40 focus:border-[#881111] transition-all"
+          />
+          <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+            <button id="clear-search-btn" type="button" title="Очистити пошук" class="hidden p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+            <kbd id="search-kbd" class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 bg-white dark:bg-scp-card border border-slate-200 dark:border-scp-border rounded-md">
+              Ctrl K
+            </kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Theme Toggle & Discord Link -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="theme-toggle" type="button" title="Змінити тему" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-scp-card border border-transparent hover:border-slate-200 dark:hover:border-scp-border transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+
+        <a href="https://discord.gg/yxbHNxWXZT" target="_blank" rel="noopener noreferrer" title="Приєднатися до офіційного Discord-сервера Life Project" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#5865F2] hover:bg-[#4752C4] shadow-sm shadow-[#5865F2]/25 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span class="hidden md:inline">Discord</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden" onclick="closeMobileMenu()"></div>
+  <aside id="mobile-drawer" class="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-scp-surface border-r border-slate-200 dark:border-scp-border transform -translate-x-full transition-transform duration-200 ease-out lg:hidden flex flex-col">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-scp-border">
+      <span class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#881111]"></span>
+        Life Project • Меню
+      </span>
+      <button type="button" onclick="closeMobileMenu()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="mobile-nav-content" class="flex-1 overflow-y-auto p-4 space-y-6">
+      <!-- Cloned from desktop sidebar via JS -->
+    </div>
+  </aside>
+
+  <!-- Main 3-Column Documentation Layout -->
+  <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row">
+      
+      <!-- Left Sidebar Navigation (Desktop) -->
+      <aside class="hidden lg:block w-68 xl:w-72 shrink-0 border-r border-slate-200/80 dark:border-scp-border/80 pr-6 py-8">
+        <div id="desktop-nav-content" class="sticky top-24 space-y-6 max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
+          
+          <!-- View Mode Switcher -->
+          <div>
+            <p class="px-3 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+              Розділи документації
+            </p>
+            <nav class="space-y-1">
+              <button type="button" data-tab-btn="general" onclick="switchTab('general')" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                  <span>Загальні правила (ЧСП)</span>
+                </span>
+                <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">1–5</span>
+              </button>
+
+              <button type="button" data-tab-btn="norules" onclick="switchTab('norules')" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="flame" class="w-4 h-4 shrink-0"></i>
+                  <span>Правила сервера (No Rules)</span>
+                </span>
+                <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">2.1–2.4</span>
+              </button>
+
+              <button type="button" data-tab-btn="discord" onclick="switchTab('discord')" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="message-square-shield" class="w-4 h-4 shrink-0"></i>
+                  <span>Правила Discord-сервера</span>
+                </span>
+                <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">1.1–1.16</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Quick Jump Tree -->
+          <div class="pt-4 border-t border-slate-200/70 dark:border-scp-border">
+            <p class="px-3 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+              Навігація по розділах
+            </p>
+            <div class="space-y-4">
+              <div>
+                <a href="#section-general" onclick="switchTab('general')" class="px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#991b1b] dark:hover:text-red-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                  Загальні правила (ЧСП)
+                </a>
+                <ul id="sidebar-general-links" class="mt-1 space-y-0.5 pl-4 border-l border-slate-200 dark:border-scp-border ml-3.5 text-xs">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+
+              <div>
+                <a href="#section-norules" onclick="switchTab('norules')" class="px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#991b1b] dark:hover:text-red-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#991b1b]"></span>
+                  Правила (No Rules)
+                </a>
+                <ul id="sidebar-norules-links" class="mt-1 space-y-0.5 pl-4 border-l border-slate-200 dark:border-scp-border ml-3.5 text-xs">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+
+              <div>
+                <a href="#section-discord" onclick="switchTab('discord')" class="px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#991b1b] dark:hover:text-red-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  Правила Discord-сервера
+                </a>
+                <ul id="sidebar-discord-links" class="mt-1 space-y-0.5 pl-4 border-l border-slate-200 dark:border-scp-border ml-3.5 text-xs">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Severity Legend -->
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-scp-card/70 border border-slate-200/70 dark:border-scp-border text-xs space-y-2">
+            <div class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-[#991b1b] dark:text-red-400"></i>
+              Рівні покарань
+            </div>
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>Попередження / Мут</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span>Тимчасовий бан / Кік</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+              <span>Перманентний бан / ЧСП</span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Main Documentation Content -->
+      <main class="flex-1 min-w-0 py-8 lg:px-10 xl:px-12">
+        
+        <!-- Breadcrumbs & Section Switcher Pills -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span class="hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer" onclick="switchTab('general')">Life Project Docs</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            <span id="breadcrumb-current" class="text-[#7f0909] dark:text-red-400 font-semibold">Загальні правила (ЧСП)</span>
+          </nav>
+
+          <!-- Filter pills for mobile & quick switching -->
+          <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-scp-surface p-1 rounded-xl border border-slate-200 dark:border-scp-border">
+            <button type="button" data-pill="general" onclick="switchTab('general')" class="pill-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition">Загальні</button>
+            <button type="button" data-pill="norules" onclick="switchTab('norules')" class="pill-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition">No Rules</button>
+            <button type="button" data-pill="discord" onclick="switchTab('discord')" class="pill-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition">Discord</button>
+          </div>
+        </div>
+
+        <!-- Overview Hero Banner -->
+        <section id="overview" class="mb-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-white via-slate-50 to-[#7f0909]/10 dark:from-scp-card dark:via-scp-surface dark:to-[#450606]/40 border border-slate-200 dark:border-[#7f0909]/35 shadow-sm shadow-[#6b0505]/10">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-[#7f0909]/15 text-[#7f0909] dark:text-red-300 border border-[#7f0909]/30 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#991b1b] dark:bg-red-400 animate-pulse"></span>
+            LIFE PROJECT • АКТУАЛЬНИЙ РЕГЛАМЕНТ
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+            Правила проєкту <span class="text-[#7f0909] dark:text-red-400">Life Project</span> — SCP: Secret Laboratory
+          </h1>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed max-w-3xl">
+            Офіційна база правил спільноти та ігрового сервера <strong class="text-slate-800 dark:text-slate-200">Life Project</strong> у форматі <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">No Rules</span>. Використовуйте вкладки для переходу між регламентами або глобальний пошук (<kbd class="font-mono text-xs">Ctrl+K</kbd>) по всіх розділах одразу.
+          </p>
+        </section>
+
+        <!-- Search Status Banner (visible only when searching) -->
+        <div id="search-status-bar" class="hidden mb-6 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-sm text-amber-800 dark:text-amber-300">
+            <i data-lucide="filter" class="w-4 h-4 shrink-0"></i>
+            <span id="search-status-text">Глобальний пошук по всіх вкладках: знайдено 0</span>
+          </div>
+          <button type="button" onclick="clearSearch()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-900 dark:text-amber-200 transition">
+            Скинути фільтр
+          </button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-search-state" class="hidden py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-scp-border bg-white/50 dark:bg-scp-surface/50">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-scp-card flex items-center justify-center mx-auto mb-3 text-slate-400">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Нічого не знайдено</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Спробуйте змінити запит або ввести номер пункту (наприклад, <code class="font-mono text-red-500">3.1</code>, <code class="font-mono text-red-500">2.2</code> чи <code class="font-mono text-red-500">1.14</code>).</p>
+          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#7f0909] hover:bg-[#6b0505] text-white transition">
+            Показати розділ
+          </button>
+        </div>
+
+        <!-- Rules Sections Container -->
+        <div id="rules-container" class="space-y-14">
+
+          <!-- TAB 1: GENERAL RULES (ЧСП) -->
+          <section id="section-general" data-section="general" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-scp-border pb-5 mb-6">
+              <div class="flex items-center gap-2.5 text-rose-600 dark:text-rose-400 font-mono text-xs font-semibold uppercase tracking-wider mb-2">
+                <i data-lucide="shield-ban" class="w-4 h-4"></i>
+                <span>Фундаментальний регламент • Усі ресурси</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+                Загальні положення та безпека проєкту (ЧСП)
+              </h2>
+
+              <!-- ChSP Definition Banner -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-rose-500/10 dark:bg-rose-950/35 border border-rose-500/35 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-rose-500/20 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5">
+                  <i data-lucide="alert-octagon" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-rose-800 dark:text-rose-300 mb-1">
+                    Що таке Чорний список проєкту (ЧСП)?
+                  </h3>
+                  <p class="text-sm text-slate-700 dark:text-slate-200/95 leading-relaxed">
+                    <strong>Чорний список проєкту (ЧСП)</strong> — найвища міра покарання, що передбачає перманентне блокування всіх ігрових акаунтів, облікових записів на форумі та в офіційних спільнотах (Discord, Telegram тощо) із забороною подальшої гри на ресурсах проєкту.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Subsections rendered here -->
+            <div id="general-rules-list" class="space-y-10">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Administration Notes & Liability Block -->
+            <div id="general-notes-block" class="mt-10 p-5 sm:p-6 rounded-2xl bg-slate-100/90 dark:bg-scp-card/90 border border-slate-300/80 dark:border-scp-border space-y-4">
+              <div class="flex items-center gap-2.5 text-slate-900 dark:text-white font-bold text-base">
+                <div class="p-1.5 rounded-lg bg-[#7f0909]/15 text-[#7f0909] dark:text-red-400">
+                  <i data-lucide="scale" class="w-4 h-4"></i>
+                </div>
+                <h3>Примітки та положення відповідальності</h3>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-white dark:bg-scp-surface border border-slate-200/80 dark:border-scp-border">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="user-check" class="w-4 h-4 text-[#881111] dark:text-red-400"></i>
+                    Презумпція відповідальності власника
+                  </h4>
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">
+                    Відповідальність за безпеку акаунта несе виключно його власник. У разі зламу акаунта та вчинення з нього критичних порушень (продаж віртів, використання читів, злив адмін-прав), акаунт може бути заблокований без можливості відновлення.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white dark:bg-scp-surface border border-slate-200/80 dark:border-scp-border">
+                  <h4 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="gavel" class="w-4 h-4 text-[#881111] dark:text-red-400"></i>
+                    Право на остаточне рішення
+                  </h4>
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">
+                    Керівництво проєкту залишає за собою право видати ЧСП за дії, які прямо не описані в цих правилах, але завдають критичної шкоди проєкту, його спільноті або інфраструктурі.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          <!-- TAB 2: NORULES SERVER -->
+          <section id="section-norules" data-section="norules" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-scp-border pb-5 mb-6">
+              <div class="flex items-center gap-2.5 text-[#881111] dark:text-red-400 font-mono text-xs font-semibold uppercase tracking-wider mb-2">
+                <i data-lucide="crosshair" class="w-4 h-4"></i>
+                <span>Ігровий сервер • Life Project</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+                Правила сервера SCP: Secret Laboratory (No Rules)
+              </h2>
+
+              <!-- Info Callout Banner for NoRules -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#7f0909]/10 dark:bg-[#7f0909]/15 border border-[#7f0909]/35 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-[#7f0909]/20 text-[#7f0909] dark:text-red-400 shrink-0 mt-0.5">
+                  <i data-lucide="info" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-sm font-bold text-[#6b0505] dark:text-red-300">
+                    Особливості режиму No Rules
+                  </h3>
+                  <p class="text-sm text-slate-700 dark:text-slate-200/95 leading-relaxed">
+                    Це сервер без класичних ігрових обмежень: тут дозволено кемперити, ховатися, зачиняти двері перед союзниками, тімитися тощо — заборонені лише речі нижче, а також критичні порушення із розділу <button type="button" onclick="switchTab('general')" class="underline font-semibold text-[#7f0909] dark:text-red-300 hover:opacity-80">«Загальні правила (ЧСП)»</button> (чити, деанон, обхід банів через твінки, DDoS).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="norules-rules-list" class="space-y-4">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+
+          <!-- TAB 3: DISCORD RULES -->
+          <section id="section-discord" data-section="discord" class="scroll-mt-24">
+            <div class="border-b border-slate-200 dark:border-scp-border pb-5 mb-6">
+              <div class="flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-2">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                <span>Спільнота • Discord</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2.5">
+                1. Правила Discord-сервера
+              </h2>
+              <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                Основні правила спілкування, поведінки в голосових і текстових каналах та взаємодії з модерацією на офіційному Discord-сервері <strong class="text-slate-800 dark:text-slate-200">Life Project</strong>.
+              </p>
+            </div>
+
+            <div id="discord-rules-list" class="space-y-4">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Dynamic Bottom Prev / Next Navigation Cards -->
+        <div id="bottom-pagination" class="mt-14 pt-8 border-t border-slate-200 dark:border-scp-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Rendered dynamically based on active tab -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-slate-200/70 dark:border-scp-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#7f0909] dark:text-[#b91c1c]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="44.5" stroke="currentColor" stroke-width="6" />
+              <path d="M13 73.5 H87" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M44.5 73.5 C46.5 60 46.5 48 45 38 L55 38 C53.5 48 53.5 60 55.5 73.5 Z" fill="currentColor" />
+              <g stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+                <path d="M46 60 C32 61 20 58 11 51 M46 52 C30 50 18 44 12 34 M46.5 45 C33 39 24 30 21 20 M48 40 C41 30 39 21 36 12 M50 37 V10 M52 40 C59 30 61 21 64 12 M53.5 45 C67 39 76 30 79 20 M54 52 C70 50 82 44 88 34 M54 60 C68 61 80 58 89 51" />
+                <path d="M44 73.5 C36 74 28 77 23 81.5 M50 73.5 V89.5 M56 73.5 C64 74 72 77 77 81.5" />
+              </g>
+            </svg>
+            <p>© 2026 <strong class="text-slate-700 dark:text-slate-300">Life Project</strong> — SCP: Secret Laboratory. Усі права захищено.</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="https://discord.gg/yxbHNxWXZT" target="_blank" rel="noopener noreferrer" class="font-medium text-[#5865F2] hover:underline">Офіційний Discord</a>
+            <span class="font-mono">Останнє оновлення: Грудень 2026</span>
+          </div>
+        </footer>
+
+      </main>
+
+      <!-- Right Sidebar: Table of Contents ("На цій сторінці") -->
+      <aside class="hidden xl:block w-64 shrink-0 pl-6 py-8">
+        <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3 flex items-center gap-2">
+            <i data-lucide="align-left" class="w-3.5 h-3.5 text-[#991b1b] dark:text-red-400"></i>
+            На цій сторінці
+          </p>
+          <nav id="toc-nav" class="space-y-1 border-l border-slate-200 dark:border-scp-border text-xs">
+            <!-- Dynamically populated TOC links -->
+          </nav>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification for Anchor Copy -->
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="copy-toast-text">Посилання скопійовано!</span>
+  </div>
+
+  <script>
+    // Complete Rules Data Structure
+    const RULES_DATA = {
+      generalSubsections: [
+        {
+          subId: "gen-1",
+          title: "1. Кібербезпека та втручання в роботу ресурсів",
+          icon: "server-crash",
+          rules: [
+            {
+              id: "1.1",
+              shortTitle: "DDoS-атаки та мережеві втручання",
+              text: "Категорично заборонено здійснювати, організовувати, фінансувати або погрожувати проведенням DDoS-атак, флуд-атак чи будь-яких інших дій, спрямованих на порушення стабільної роботи ігрових серверів, сайту, форуму або офіційних ресурсів проєкту.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "1.2",
+              shortTitle: "Злом та несанкціонований доступ",
+              text: "Заборонені будь-які спроби злому, підбору паролів (брутфорс), використання фішингу, соціальної інженерії або шкідливого ПЗ з метою отримання доступу до чужих акаунтів, баз даних чи адмін-панелей.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "1.3",
+              shortTitle: "Експлуатація критичних вразливостей",
+              text: "Заборонено пошук та використання критичних багів, дірок у коді або уразливостей клієнта/сервера, які дозволяють отримати нечесну перевагу, обійти захист, викликати краш (падіння) сервера або зашкодити іншим гравцям.",
+              note: "Добровільне повідомлення розробникам про знайдену вразливість до її використання звільняє від покарання та може заохочуватися винагородою.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            }
+          ]
+        },
+        {
+          subId: "gen-2",
+          title: "2. Економіка та комерційна діяльність (RMT)",
+          icon: "coins",
+          rules: [
+            {
+              id: "2.1",
+              shortTitle: "Продаж та купівля за реальні кошти (RMT)",
+              text: "Заборонено продавати, купувати або обмінювати ігрові акаунти, внутрішньоігрову валюту, предмети, майно, ранги чи будь-які інші внутрішньоігрові цінності за реальні гроші (або криптовалюту/інші активи) поза офіційним магазином проєкту. Порушенням вважається навіть спроба або публікація оголошення про купівлю/продаж.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "2.2",
+              shortTitle: "Шахрайство (Скам) в особливо великих розмірах",
+              text: "Заборонено обман гравців на значні суми ігрової валюти або цінне майно, а також шахрайство, пов'язане з обманом під час донату чи видачею себе за представника адміністрації.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "2.3",
+              shortTitle: "Махінації з економікою та дюп",
+              text: "Заборонено цілеспрямоване тиражування (дюп) предметів/валюти, використання багів для збагачення, а також свідоме отримання та розповсюдження «брудних» ресурсів, здобутих нечесним шляхом.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            }
+          ]
+        },
+        {
+          subId: "gen-3",
+          title: "3. Стороннє ПЗ та шкідництво",
+          icon: "cpu",
+          rules: [
+            {
+              id: "3.1",
+              shortTitle: "Використання та розповсюдження читів",
+              text: "Заборонено використання, зберігання, створення або розповсюдження стороннього програмного забезпечення (читів, скриптів, макросів, інжекторів), яке дає критичну перевагу над іншими гравцями або дозволяє обходити античит-систему.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "3.2",
+              shortTitle: "Масове шкідництво",
+              text: "Заборонено цілеспрямоване псування ігрового процесу іншим користувачам (масовий RDM/DM на спавні, використання читів для знищення серверних подій, цілеспрямований зрив стрімів медіа-партнерів проєкту).",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            }
+          ]
+        },
+        {
+          subId: "gen-4",
+          title: "4. Конфіденційність, деанон та загрози в реальному житті",
+          icon: "eye-off",
+          rules: [
+            {
+              id: "4.1",
+              shortTitle: "Розповсюдження особистих даних (Доксинг / Деанон)",
+              text: "Категорично заборонено збирати, публікувати, поширювати або погрожувати поширенням конфіденційної персональної інформації (ПІБ, адреси, номери телефонів, фотографії, документи) гравців, адміністрації чи власників проєкту без їхньої прямої згоди.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "4.2",
+              shortTitle: "Погрози фізичною розправою та сватінг",
+              text: "Заборонені будь-які погрози життю чи здоров'ю в реальному світі, переслідування (сталкінг), а також організація неправдивих викликів екстрених служб (swatting) щодо будь-кого з учасників спільноти.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "4.3",
+              shortTitle: "Злив закритої інформації",
+              text: "Заборонено розголошувати внутрішню інформацію проєкту (листування адміністрації, дані з адмін-панелей, закриті напрацювання розробників, конфіденційні деталі оновлень) особам, які не мають до неї доступу.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            }
+          ]
+        },
+        {
+          subId: "gen-5",
+          title: "5. Взаємодія з адміністрацією та репутація проєкту",
+          icon: "users",
+          rules: [
+            {
+              id: "5.1",
+              shortTitle: "Обхід ЧСП та мультиакаунти",
+              text: "Заборонено створення нових акаунтів, зміна IP/HWID або використання інших способів обходу активного блокування в Чорному списку проєкту. Будь-які акаунти, пов'язані з порушником у ЧСП, підлягають негайному блокуванню.",
+              punishment: "Чорний список проєкту (ЧСП) на всі виявлені акаунти.",
+              severity: "perma"
+            },
+            {
+              id: "5.2",
+              shortTitle: "Приховування порушників (Співучасть)",
+              text: "Заборонено свідоме покривання гравців, які перебувають у ЧСП, допомога їм в обході блокування, зберігання їхнього майна або фінансова підтримка їхньої шкідницької діяльності.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "5.3",
+              shortTitle: "Спроба підставити гравців або адміністрацію",
+              text: "Заборонено підробку скріншотів, відеозаписів, логів або створення фейкових доказів з метою дискредитації чи блокування інших гравців або членів команди проєкту.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            },
+            {
+              id: "5.4",
+              shortTitle: "Груба дискредитація та заклики до бойкоту",
+              text: "Заборонено цілеспрямоване поширення завідомо неправдивої інформації (наклепу), що завдає шкоди репутації проєкту, заклики до масового виходу з гри, а також реклама сторонніх ігрових ресурсів на майданчиках проєкту.",
+              punishment: "Чорний список проєкту (ЧСП) — перманентний бан на всіх ресурсах.",
+              severity: "perma"
+            }
+          ]
+        }
+      ],
+      norules: [
+        {
+          id: "2.1",
+          shortTitle: "Використання багів та глітчів гри",
+          text: "Заборонене використання некритичних багів та глітчів ігрової карти (вихід за межі карти, простріли крізь зачинені двері, застрягання в текстурах для отримання переваги тощо). Критичні вразливості, що викликають краш сервера чи дають нечесний доступ, регулюються пунктом 1.3 Загальних правил (ЧСП).",
+          punishment: "бан від 1 до 30 днів.",
+          severity: "ban"
+        },
+        {
+          id: "2.2",
+          shortTitle: "Спам у мікрофон та інтерком",
+          text: "Заборонений спам у мікрофон: у спостерігачах не можна кричати, шипіти або вмикати гучну музику/саундпад, а в інтеркомі — транслювати заборонений контент.",
+          punishment: "усне попередження, при повторі — мут мікрофона від 10 хв до кінця раунду (або на кілька годин).",
+          severity: "warn"
+        },
+        {
+          id: "2.3",
+          shortTitle: "Воєнна та тоталітарна символіка",
+          text: "Заборонена символіка російської військової агресії (Z, V, георгіївські стрічки тощо), виправдання чи пропаганда війни проти України, а також будь-яка тоталітарна, комуністична, соціалістична чи нацистська символіка й ідеологія. Ми тут за свободу без вождів і диктаторів — тож фанатам «совка», рейху та політичних провокацій про війну місце в муті або в бані, а не в нашому сервері.",
+          punishment: "за дрібні вкиди — мут; за символіку, провокації чи пропаганду — бан від 1 до 30 днів або перманенний бан.",
+          severity: "perma"
+        },
+        {
+          id: "2.4",
+          shortTitle: "Ніки, клан-теги та спілкування",
+          text: "Ніки, клан-теги та спілкування не повинні містити образ, погроз чи цькування (булінгу). Спілкуватися можна будь-якою мовою — ми не ксенофоби й раді гравцям будь-якої національності.",
+          punishment: "два попередження, на третій раз — мут; за відмову змінити образливий нік/клан-тег — кік або бан до виправлення.",
+          severity: "ban"
+        }
+      ],
+      discord: [
+        {
+          id: "1.1",
+          shortTitle: "Образи та булінг",
+          text: "Заборонені образи, цькування (булінг) та токсична поведінка. Конфлікти вирішуються в особистих повідомленнях або через тікети/скарги адміністрації, а не в загальних чатах.",
+          punishment: "два попередження, на третій раз — мут від 15 хв до 24 год.",
+          severity: "warn"
+        },
+        {
+          id: "1.2",
+          shortTitle: "Символіка агресії та пропаганда",
+          text: "На сервері діють норми законодавства України. Категорично заборонена символіка російської військової агресії (Z, V, георгіївські стрічки тощо), виправдання чи глорифікація війни проти України, а також російська воєнна пропаганда.",
+          punishment: "бан від 7 днів до перманентного (при рецидиві або злісній пропаганді — одразу назавжди).",
+          severity: "perma"
+        },
+        {
+          id: "1.3",
+          shortTitle: "Тоталітарні режими та політика",
+          text: "Заборонена символіка та пропаганда тоталітарних режимів (комуністичного, соціалістичного, нацистського). Політичні суперечки та провокації на тему війни поза спеціально відведеними каналами (якщо такі є) заборонені.",
+          punishment: "мут від 1 год до 24 год; за символи або повторні провокації — бан від 1 до 30 днів.",
+          severity: "ban"
+        },
+        {
+          id: "1.4",
+          shortTitle: "NSFW та шок-контент",
+          text: "Заборонений NSFW-контент (18+, шок-контент, жорстокість) у будь-яких каналах.",
+          punishment: "видалення контенту + мут на 24 год або перманенний бан (залежно від тяжкості).",
+          severity: "perma"
+        },
+        {
+          id: "1.5",
+          shortTitle: "Спам, флуд та масові пінги",
+          text: "Заборонений спам, флуд, капс та масовий пінг учасників або адміністрації без причини. Використовуйте канали за їхнім призначенням.",
+          punishment: "усне попередження, при повторі — мут від 15 хв до 12 год.",
+          severity: "warn"
+        },
+        {
+          id: "1.6",
+          shortTitle: "Несанкціонована реклама",
+          text: "Заборонена реклама сторонніх серверів, проєктів, стрімів та продаж чогось без погодження з адміністрацією.",
+          punishment: "мут від 1 год до 24 год; за скам або масову рекламу — перманенний бан.",
+          severity: "perma"
+        },
+        {
+          id: "1.7",
+          shortTitle: "Нікнейми та аватарки",
+          text: "Нікнейми та аватарки не повинні порушувати пункти 1.1–1.3 (містити образи, проросійську чи іншу заборонену символіку), а також імітувати ніки адміністрації.",
+          punishment: "прохання змінити / примусова зміна ніку; за відмову — кік або бан до виправлення.",
+          severity: "ban"
+        },
+        {
+          id: "1.8",
+          shortTitle: "Поведінка у голосових каналах",
+          text: "У голосових каналах заборонено навмисно заважати іншим: кричати в мікрофон, вмикати гучний саундпад або перебивати в загальних кімнатах.",
+          punishment: "усне попередження, при повторі — мут голосового каналу від 15 хв до 12 год.",
+          severity: "warn"
+        },
+        {
+          id: "1.9",
+          shortTitle: "Discord ToS та рішення адміністрації",
+          text: "Порушення Discord Terms of Service та Community Guidelines веде до негайного бану. Адміністрація залишає за собою право видати покарання за поведінку, що шкодить серверу, навіть якщо вона прямо не описана в пунктах вище.",
+          punishment: "за порушення Discord ToS — перманенний бан; в інших випадках — на розсуд адміністрації.",
+          severity: "perma"
+        },
+        {
+          id: "1.10",
+          shortTitle: "Мова спілкування",
+          text: "На сервері дозволено спілкуватися будь-якою мовою — ми не ксенофоби й раді учасникам будь-якої національності, головне дотримуватися взаємоповаги та пунктів 1.1–1.3.",
+          punishment: null,
+          severity: "info"
+        },
+        {
+          id: "1.11",
+          shortTitle: "Заборона деанону (доксингу)",
+          text: "Категорично заборонений деанон (доксинг) — пошук, погрози зливу або публікація чужих особистих даних без згоди.",
+          punishment: "перманенний бан (назавжди) із занесенням до ЧСП.",
+          severity: "perma"
+        },
+        {
+          id: "1.12",
+          shortTitle: "Зловживання тікетами та скаргами",
+          text: "Заборонено створювати порожні тікети, спамити зверненнями або надсилати завідомо неправдиві скарги на гравців чи адміністрацію (зокрема підробляти скріншоти та вирізати контекст порушення).",
+          punishment: "попередження або закриття тікета; при повторі чи підробці доказів — бан доступу до тікетів або мут від 6 год до 7 днів.",
+          severity: "ban"
+        },
+        {
+          id: "1.13",
+          shortTitle: "Публічне обговорення дій адміністрації",
+          text: "Заборонено влаштовувати публічні суперечки, критикувати рішення модерації чи вимагати розбану в загальних текстових і голосових каналах. Усі оскарження та запитання щодо покарань вирішуються виключно через систему тікетів або апеляцій.",
+          punishment: "усне попередження, при ігноруванні — мут від 30 хв до 6 год.",
+          severity: "warn"
+        },
+        {
+          id: "1.14",
+          shortTitle: "Обхід покарань через твінк-акаунти",
+          text: "Заборонено заходити на сервер з іншого Discord-акаунту, щоб обійти активний мут або бан.",
+          punishment: "перманентний бан на всі виявлені акаунти.",
+          severity: "perma"
+        },
+        {
+          id: "1.15",
+          shortTitle: "Заборонений софт, шахрайство та шкідливі посилання",
+          text: "Заборонено поширювати посилання на чити, макроси для гри, фішингові сайти, стілери, шкідливе ПЗ, а також продавати чи передавати ігрові акаунти.",
+          punishment: "негайне видалення повідомлення + перманентний бан (ЧСП).",
+          severity: "perma"
+        },
+        {
+          id: "1.16",
+          shortTitle: "Провокації та «правило здорового глузду»",
+          text: "Заборонено навмисно шукати лазівки в формулюваннях правил, провокувати інших учасників «на межі фолу» або підбурювати до порушення правил сервера.",
+          punishment: "мут від 1 год до 24 год; при систематичних провокаціях — бан від 1 до 14 днів.",
+          severity: "ban"
+        }
+      ]
+    };
+
+    let currentTab = 'general';
+    let currentSearch = '';
+
+    // Utility: Escape HTML characters to prevent XSS
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Utility: Highlight matching search terms safely
+    function highlightText(text, query) {
+      const safeText = escapeHtml(text);
+      const q = (query || '').trim();
+      if (!q) return safeText;
+      const escapedQuery = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safeText.replace(regex, '<mark class="search-highlight">$1</mark>');
+    }
+
+    // Utility: Map punishment severity to Tailwind badge & wrapper styles
+    function getSeverityStyles(severity) {
+      switch (severity) {
+        case 'warn':
+          return {
+            label: 'Попередження / Мут',
+            icon: 'alert-triangle',
+            wrapper: 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-200',
+            badge: 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30'
+          };
+        case 'ban':
+          return {
+            label: 'Тимчасовий бан / Кік',
+            icon: 'shield-alert',
+            wrapper: 'bg-orange-500/10 border-orange-500/30 text-orange-950 dark:text-orange-200',
+            badge: 'bg-orange-500/20 text-orange-800 dark:text-orange-300 border border-orange-500/30'
+          };
+        case 'perma':
+          return {
+            label: 'Перманентний бан / ЧСП',
+            icon: 'ban',
+            wrapper: 'bg-rose-500/10 border-rose-500/30 text-rose-950 dark:text-rose-200',
+            badge: 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30'
+          };
+        default:
+          return {
+            label: 'Інформація',
+            icon: 'info',
+            wrapper: 'bg-sky-500/10 border-sky-500/30 text-sky-900 dark:text-sky-200',
+            badge: 'bg-sky-500/20 text-sky-800 dark:text-sky-300 border border-sky-500/30'
+          };
+      }
+    }
+
+    // Render Single Rule Card
+    function createRuleCard(rule, query, prefix = '') {
+      const sev = getSeverityStyles(rule.severity);
+      const anchorKey = prefix ? `${prefix}-${rule.id}` : rule.id;
+      const highlightedId = highlightText(rule.id, query);
+      const highlightedBody = highlightText(rule.text, query);
+      const highlightedNote = rule.note ? highlightText(rule.note, query) : '';
+      const highlightedPunishment = rule.punishment ? highlightText(rule.punishment, query) : '';
+
+      return `
+        <article id="rule-${anchorKey}" data-rule-id="${anchorKey}" class="rule-card group relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-scp-surface border border-slate-200/90 dark:border-scp-border hover:border-[#7f0909]/45 dark:hover:border-[#991b1b]/55 transition-all shadow-2xs scroll-mt-24">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a href="#rule-${anchorKey}" onclick="copyRuleLink('${anchorKey}', '${rule.id}', event)" title="Скопіювати посилання на пункт ${rule.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-xs sm:text-sm font-bold bg-slate-100 dark:bg-scp-card text-slate-900 dark:text-white border border-slate-200 dark:border-scp-border hover:border-[#881111] dark:hover:border-red-400 hover:text-[#7f0909] dark:hover:text-red-300 transition">
+                <span>§ ${highlightedId}</span>
+                <i data-lucide="hash" class="w-3.5 h-3.5 opacity-60"></i>
+              </a>
+              <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+                ${escapeHtml(rule.shortTitle)}
+              </span>
+            </div>
+
+            <button type="button" onclick="copyRuleLink('${anchorKey}', '${rule.id}', event)" title="Скопіювати посилання" class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-scp-card transition">
+              <i data-lucide="link" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <p class="text-slate-800 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+            <strong class="font-mono font-semibold text-slate-900 dark:text-white mr-1">${highlightedId}.</strong>${highlightedBody}
+          </p>
+
+          ${rule.note ? `
+            <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm flex items-start gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+              <span><strong>Примітка:</strong> ${highlightedNote}</span>
+            </div>
+          ` : ''}
+
+          ${rule.punishment ? `
+            <div class="mt-4 p-3 sm:px-4 sm:py-3 rounded-xl border ${sev.wrapper} flex flex-col sm:flex-row sm:items-center gap-2 text-xs sm:text-sm">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono text-[11px] font-bold uppercase tracking-wide ${sev.badge} w-fit shrink-0">
+                <i data-lucide="${sev.icon}" class="w-3.5 h-3.5"></i>
+                ${sev.label}
+              </span>
+              <span class="leading-snug font-medium">${highlightedPunishment}</span>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    // Main Render Function
+    function renderRules() {
+      const q = currentSearch.trim().toLowerCase();
+      const isSearching = q.length > 0;
+      
+      const filterRule = (rule) => {
+        if (!q) return true;
+        return (
+          rule.id.toLowerCase().includes(q) ||
+          rule.shortTitle.toLowerCase().includes(q) ||
+          rule.text.toLowerCase().includes(q) ||
+          (rule.note && rule.note.toLowerCase().includes(q)) ||
+          (rule.punishment && rule.punishment.toLowerCase().includes(q))
+        );
+      };
+
+      // Filter General Subsections
+      let matchedGeneralCount = 0;
+      const filteredGeneralSubsections = RULES_DATA.generalSubsections
+        .map(sub => {
+          const matchedRules = sub.rules.filter(filterRule);
+          matchedGeneralCount += matchedRules.length;
+          return { ...sub, rules: matchedRules };
+        })
+        .filter(sub => sub.rules.length > 0);
+
+      const filteredNoRules = RULES_DATA.norules.filter(filterRule);
+      const filteredDiscord = RULES_DATA.discord.filter(filterRule);
+
+      const generalSection = document.getElementById('section-general');
+      const norulesSection = document.getElementById('section-norules');
+      const discordSection = document.getElementById('section-discord');
+
+      const generalList = document.getElementById('general-rules-list');
+      const norulesList = document.getElementById('norules-rules-list');
+      const discordList = document.getElementById('discord-rules-list');
+
+      // When searching, show all matching sections across tabs; otherwise show only the active tab
+      const showGeneral = isSearching ? matchedGeneralCount > 0 : currentTab === 'general';
+      const showNoRules = isSearching ? filteredNoRules.length > 0 : currentTab === 'norules';
+      const showDiscord = isSearching ? filteredDiscord.length > 0 : currentTab === 'discord';
+
+      generalSection.classList.toggle('hidden', !showGeneral);
+      norulesSection.classList.toggle('hidden', !showNoRules);
+      discordSection.classList.toggle('hidden', !showDiscord);
+
+      // Render General Subsections
+      generalList.innerHTML = filteredGeneralSubsections.map(sub => `
+        <div id="${sub.subId}" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center gap-2.5 pt-2">
+            <div class="p-1.5 rounded-lg bg-[#7f0909]/15 text-[#7f0909] dark:text-red-400">
+              <i data-lucide="${sub.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+              ${escapeHtml(sub.title)}
+            </h3>
+          </div>
+          <div class="space-y-4">
+            ${sub.rules.map(r => createRuleCard(r, currentSearch, 'gen')).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      norulesList.innerHTML = filteredNoRules.map(r => createRuleCard(r, currentSearch, 'nr')).join('');
+      discordList.innerHTML = filteredDiscord.map(r => createRuleCard(r, currentSearch, 'dc')).join('');
+
+      // Search status & Empty state
+      const totalMatched = matchedGeneralCount + filteredNoRules.length + filteredDiscord.length;
+      const searchStatusBar = document.getElementById('search-status-bar');
+      const emptyState = document.getElementById('empty-search-state');
+      const bottomPagination = document.getElementById('bottom-pagination');
+
+      if (isSearching) {
+        searchStatusBar.classList.remove('hidden');
+        document.getElementById('search-status-text').textContent = `Глобальний пошук «${currentSearch}» по всіх вкладках — знайдено пунктів: ${totalMatched}`;
+      } else {
+        searchStatusBar.classList.add('hidden');
+      }
+
+      emptyState.classList.toggle('hidden', !isSearching || totalMatched > 0);
+      bottomPagination.classList.toggle('hidden', isSearching);
+
+      // Update Bottom Prev/Next Navigation
+      renderBottomPagination();
+
+      // Update Right TOC
+      renderTOC(
+        showGeneral ? filteredGeneralSubsections : [],
+        showNoRules ? filteredNoRules : [],
+        showDiscord ? filteredDiscord : []
+      );
+
+      // Re-initialize Lucide Icons
+      lucide.createIcons();
+    }
+
+    function renderBottomPagination() {
+      const container = document.getElementById('bottom-pagination');
+      const tabsOrder = [
+        {
+          id: 'general',
+          label: 'Загальні правила (ЧСП)',
+          subtitle: 'Кібербезпека, RMT, ЧСП (1.1 – 5.4)',
+          accent: 'hover:border-rose-500/50 dark:hover:border-rose-500/50 group-hover:text-rose-500'
+        },
+        {
+          id: 'norules',
+          label: 'Правила сервера (No Rules)',
+          subtitle: 'Ігровий регламент SCP:SL (2.1 – 2.4)',
+          accent: 'hover:border-[#881111]/60 dark:hover:border-[#991b1b]/60 group-hover:text-[#881111] dark:group-hover:text-red-400'
+        },
+        {
+          id: 'discord',
+          label: 'Правила Discord-сервера',
+          subtitle: 'Спільнота та канали (1.1 – 1.16)',
+          accent: 'hover:border-indigo-500/50 dark:hover:border-indigo-500/50 group-hover:text-indigo-500'
+        }
+      ];
+
+      const idx = tabsOrder.findIndex(t => t.id === currentTab);
+      const prev = idx > 0 ? tabsOrder[idx - 1] : null;
+      const next = idx < tabsOrder.length - 1 ? tabsOrder[idx + 1] : null;
+
+      container.innerHTML = `
+        <div>
+          ${prev ? `
+            <button type="button" onclick="switchTab('${prev.id}'); window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full h-full group p-4 rounded-2xl border border-slate-200 dark:border-scp-border bg-white dark:bg-scp-surface ${prev.accent} transition text-left flex flex-col justify-between">
+              <span class="text-xs font-medium text-slate-400 flex items-center gap-1 mb-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"></i>
+                Попередній розділ
+              </span>
+              <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white transition-colors">
+                ${prev.label}
+              </span>
+              <span class="text-xs text-slate-500 mt-0.5">${prev.subtitle}</span>
+            </button>
+          ` : ''}
+        </div>
+        <div>
+          ${next ? `
+            <button type="button" onclick="switchTab('${next.id}'); window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full h-full group p-4 rounded-2xl border border-slate-200 dark:border-scp-border bg-white dark:bg-scp-surface ${next.accent} transition text-right flex flex-col items-end justify-between">
+              <span class="text-xs font-medium text-slate-400 flex items-center gap-1 mb-1">
+                Наступний розділ
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+              </span>
+              <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white transition-colors">
+                ${next.label}
+              </span>
+              <span class="text-xs text-slate-500 mt-0.5">${next.subtitle}</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Render Sidebars & Right Table of Contents
+    function renderSidebarsOnce() {
+      const generalNav = document.getElementById('sidebar-general-links');
+      const norulesNav = document.getElementById('sidebar-norules-links');
+      const discordNav = document.getElementById('sidebar-discord-links');
+
+      generalNav.innerHTML = RULES_DATA.generalSubsections.map(sub => `
+        <li>
+          <a href="#${sub.subId}" onclick="ensureRuleVisible('general')" class="block py-1 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-scp-card truncate transition">
+            ${escapeHtml(sub.title)}
+          </a>
+        </li>
+      `).join('');
+
+      norulesNav.innerHTML = RULES_DATA.norules.map(r => `
+        <li>
+          <a href="#rule-nr-${r.id}" onclick="ensureRuleVisible('norules')" class="block py-1 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-scp-card truncate transition">
+            <span class="font-mono text-[11px] text-slate-400 mr-1">${r.id}</span> ${escapeHtml(r.shortTitle)}
+          </a>
+        </li>
+      `).join('');
+
+      discordNav.innerHTML = RULES_DATA.discord.map(r => `
+        <li>
+          <a href="#rule-dc-${r.id}" onclick="ensureRuleVisible('discord')" class="block py-1 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-scp-card truncate transition">
+            <span class="font-mono text-[11px] text-slate-400 mr-1">${r.id}</span> ${escapeHtml(r.shortTitle)}
+          </a>
+        </li>
+      `).join('');
+
+      // Clone desktop nav into mobile drawer
+      const desktopContent = document.getElementById('desktop-nav-content').innerHTML;
+      const mobileContainer = document.getElementById('mobile-nav-content');
+      mobileContainer.innerHTML = desktopContent;
+      mobileContainer.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => closeMobileMenu());
+      });
+    }
+
+    function renderTOC(generalSubsections, norulesRules, discordRules) {
+      const tocNav = document.getElementById('toc-nav');
+      let html = '';
+
+      if (generalSubsections.length > 0) {
+        html += `<a href="#section-general" class="block pl-3 py-1.5 font-semibold text-slate-800 dark:text-slate-200 hover:text-[#991b1b] dark:hover:text-red-400 transition">Загальні правила (ЧСП)</a>`;
+        generalSubsections.forEach(sub => {
+          html += `<a href="#${sub.subId}" class="block pl-4 py-1 font-medium text-slate-700 dark:text-slate-300 hover:text-[#991b1b] dark:hover:text-red-400 truncate transition">${escapeHtml(sub.title)}</a>`;
+          html += sub.rules.map(r => `
+            <a href="#rule-gen-${r.id}" data-toc-id="rule-gen-${r.id}" class="toc-link block pl-6 py-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border-l-2 border-transparent -ml-[1px] truncate transition">
+              <span class="font-mono text-[11px] mr-1">${r.id}</span> ${escapeHtml(r.shortTitle)}
+            </a>
+          `).join('');
+        });
+        html += `<a href="#general-notes-block" class="block pl-4 py-1.5 mt-1 font-medium text-slate-600 dark:text-slate-400 hover:text-[#991b1b] dark:hover:text-red-400 transition">Примітки відповідальності</a>`;
+      }
+
+      if (norulesRules.length > 0) {
+        html += `<a href="#section-norules" class="block pl-3 py-1.5 mt-2 font-semibold text-slate-800 dark:text-slate-200 hover:text-[#991b1b] dark:hover:text-red-400 transition">Правила (No Rules)</a>`;
+        html += norulesRules.map(r => `
+          <a href="#rule-nr-${r.id}" data-toc-id="rule-nr-${r.id}" class="toc-link block pl-5 py-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border-l-2 border-transparent -ml-[1px] truncate transition">
+            <span class="font-mono text-[11px] mr-1">${r.id}</span> ${escapeHtml(r.shortTitle)}
+          </a>
+        `).join('');
+      }
+
+      if (discordRules.length > 0) {
+        html += `<a href="#section-discord" class="block pl-3 py-1.5 mt-2 font-semibold text-slate-800 dark:text-slate-200 hover:text-[#991b1b] dark:hover:text-red-400 transition">1. Правила Discord-сервера</a>`;
+        html += discordRules.map(r => `
+          <a href="#rule-dc-${r.id}" data-toc-id="rule-dc-${r.id}" class="toc-link block pl-5 py-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border-l-2 border-transparent -ml-[1px] truncate transition">
+            <span class="font-mono text-[11px] mr-1">${r.id}</span> ${escapeHtml(r.shortTitle)}
+          </a>
+        `).join('');
+      }
+
+      tocNav.innerHTML = html;
+    }
+
+    // Tab Switching Logic
+    function switchTab(tab) {
+      currentTab = tab;
+
+      // Update active states for left sidebar buttons (both desktop & mobile)
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab-btn') === tab;
+        if (isActive) {
+          btn.classList.add('bg-[#7f0909]/15', 'text-[#7f0909]', 'dark:text-red-300', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:bg-slate-100', 'dark:hover:bg-scp-card');
+        } else {
+          btn.classList.remove('bg-[#7f0909]/15', 'text-[#7f0909]', 'dark:text-red-300', 'font-semibold');
+          btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:bg-slate-100', 'dark:hover:bg-scp-card');
+        }
+      });
+
+      // Update active states for top filter pills
+      document.querySelectorAll('.pill-btn').forEach(pill => {
+        const isActive = pill.getAttribute('data-pill') === tab;
+        if (isActive) {
+          pill.classList.add('bg-white', 'dark:bg-scp-card', 'text-slate-900', 'dark:text-white', 'shadow-2xs');
+          pill.classList.remove('text-slate-600', 'dark:text-slate-400');
+        } else {
+          pill.classList.remove('bg-white', 'dark:bg-scp-card', 'text-slate-900', 'dark:text-white', 'shadow-2xs');
+          pill.classList.add('text-slate-600', 'dark:text-slate-400');
+        }
+      });
+
+      // Update Breadcrumb
+      const breadcrumbEl = document.getElementById('breadcrumb-current');
+      if (tab === 'general') breadcrumbEl.textContent = 'Загальні положення та безпека проєкту (ЧСП)';
+      else if (tab === 'norules') breadcrumbEl.textContent = 'Правила сервера (No Rules)';
+      else breadcrumbEl.textContent = '1. Правила Discord-сервера';
+
+      renderRules();
+    }
+
+    function ensureRuleVisible(section) {
+      if (currentTab !== section) {
+        switchTab(section);
+      }
+    }
+
+    // Copy Anchor Link with iFrame-safe fallback
+    function copyRuleLink(anchorKey, displayId, event) {
+      if (event) event.preventDefault();
+      const url = new URL(window.location.href);
+      url.hash = `rule-${anchorKey}`;
+      window.history.replaceState(null, '', url.toString());
+
+      const textArea = document.createElement('textarea');
+      textArea.value = url.toString();
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.warn('Copy fallback failed', err);
+      }
+      document.body.removeChild(textArea);
+
+      // Show Toast
+      const toast = document.getElementById('copy-toast');
+      document.getElementById('copy-toast-text').textContent = `Посилання на пункт § ${displayId} скопійовано!`;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2500);
+    }
+
+    // Search Handling
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const searchKbd = document.getElementById('search-kbd');
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      if (currentSearch.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+        searchKbd.classList.add('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        searchKbd.classList.remove('hidden');
+      }
+      renderRules();
+    });
+
+    function clearSearch() {
+      currentSearch = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchKbd.classList.remove('hidden');
+      renderRules();
+    }
+
+    clearSearchBtn.addEventListener('click', clearSearch);
+
+    // Ctrl+K / Cmd+K shortcut for search
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.blur();
+      }
+    });
+
+    // Theme Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('scpsl-docs-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Restore saved theme if present
+    try {
+      const savedTheme = localStorage.getItem('scpsl-docs-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+
+    // Mobile Menu Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.remove('-translate-x-full');
+      mobileBackdrop.classList.remove('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('-translate-x-full');
+      mobileBackdrop.classList.add('hidden');
+    }
+
+    // Active TOC Highlight on Scroll
+    window.addEventListener('scroll', () => {
+      const cards = document.querySelectorAll('.rule-card');
+      let activeId = null;
+      const offset = 140;
+
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= offset) {
+          activeId = card.id;
+        }
+      });
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        if (link.getAttribute('data-toc-id') === activeId) {
+          link.classList.add('border-[#881111]', 'dark:border-red-400', 'text-[#7f0909]', 'dark:text-red-300', 'font-semibold');
+          link.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        } else {
+          link.classList.remove('border-[#881111]', 'dark:border-red-400', 'text-[#7f0909]', 'dark:text-red-300', 'font-semibold');
+          link.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        }
+      });
+    }, { passive: true });
+
+    // Initialize Page
+    renderSidebarsOnce();
+    switchTab('general');
+
+    // Scroll to hash if opened directly with #rule-gen-X.X, #rule-nr-X.X, or #rule-dc-X.X
+    if (window.location.hash) {
+      const h = window.location.hash;
+      if (h.startsWith('#rule-nr-')) switchTab('norules');
+      else if (h.startsWith('#rule-dc-')) switchTab('discord');
+      else if (h.startsWith('#rule-gen-') || h.startsWith('#gen-')) switchTab('general');
+
+      setTimeout(() => {
+        const target = document.querySelector(h);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  </script>
+</body>
+</html>
